@@ -1,0 +1,12 @@
+Sale Earn — Telegram promotion, short product links and targeted performance update
+
+Changes
+- Telegram regeneration now updates only the preview, controls and bounded chat log. It keeps the guide scroll position, avoids rebuilding the dialog/image, and generates locally without backend or AI requests. Opening/closing the assistant preserves scroll where the new layout allows it.
+- Added Hinglish (Roman Hindi) to the message-language selector and prompt recognition. Template copy is Hinglish; product title and description are kept exactly as supplied, not automatically translated. Existing manual edits remain until the user requests a new template.
+- Product links use the first three slug words plus a reversible unique ID token, e.g. /product/the-complete-guide-cF84OHdwMDRn. A dot replaces any hyphen within the token to keep the separator unambiguous. The product ID remains the authority. Earlier --pid-encoded URLs still resolve without the catalog. Existing raw-ID, unique title and older hash links are retained when the product data is available. Title-only links can remain ambiguous and cannot reliably resolve after a rename without a historical mapping.
+- The existing shared-state version polling interval is 30 seconds instead of 10 (up to two-thirds fewer periodic version checks per visible active tab); hidden tabs already skip polls and focus/resume checking remains. Remote updates may take up to approximately 30 seconds to appear. No payment, financial write, authorization, RLS or backend schema logic was weakened. Backend sources are not part of this archive and were not changed.
+- Route/promotion asset versions and the service-worker shell cache were bumped.
+
+Verification
+- JavaScript syntax checks, isolated local Chromium desktop (1280px) and mobile (390px) tests with mock products: scroll preservation during generation, Hinglish selector and typed prompt, local generation without network requests, bounded chat after 100 regenerations, duplicate-title IDs, old --pid links, rename and unloaded-catalog resolution.
+- This is a targeted frontend performance improvement, not proof that every site-wide hang is fixed. No production deployment, production load test, authenticated backend test or live integration test was performed. Test a staging deployment with real accounts, old and new links, image downloads, sharing and cloud-sync behavior before release. Investigate remaining hangs with browser Performance and backend request logs.

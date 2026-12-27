@@ -1,0 +1,11 @@
+Sale Earn — Telegram promotion & support chat update
+
+Changed:
+- Product promotion chooser now has a Telegram option with 3 steps: create a store-named channel, share in permitted channels/groups, and prepare a product-specific post.
+- Step 3 shows the current product image, image download, editable message, copy button, and a message assistant. The assistant creates local templates using the selected product title, description, price and product-page URL. It offers Hindi/English, short/long and three styles. It does not call an AI model, translate product descriptions, send messages or publish posts automatically. Review each message before sharing.
+- Image download depends on the image host allowing browser access; if blocked, use the provided open-image link to save manually.
+- The general help chat distinguishes purchased items from seller listings, offers suggested choices and adds guidance for no orders, product ideas, store selling, YouTube and ChatAutoDM. Loaded listing counts can be incomplete; verified totals require the appropriate account page. Existing seller financial data checks remain in place.
+- Cache versions were updated to serve the new assets after deployment.
+
+Files changed: assets/js/saleearn-product-promotion.js, assets/js/saleearn-product-promotion.css, assets/js/saleearn-enhancements.js, index.html, service-worker.js.
+Testing: JS syntax checks; isolated browser tests with mock products at desktop and mobile widths; focused tests of chatbot intent choices. Production login, real data synchronization, external image hosts, live clipboard and Telegram posting must be tested on the deployed official domain. This archive does not deploy the site.

@@ -1,0 +1,11 @@
+Sale Earn — loading design and startup update
+
+- Existing final style blocks and stylesheets now load before the app's first render, rather than arriving after the UI. Their order is preserved, so visitors should no longer see the old, partly styled layout while the rest of the page loads.
+- Added an accessible, responsive Sale Earn loading skeleton with light/dark support. A reload option appears if startup remains blocked for 15 seconds.
+- Prioritized the primary product image and made decoding asynchronous.
+- Corrected a startup race in the optional product-sales counter lookup. The catalog and seller hydration can proceed if that module is not ready yet.
+- Kept the existing mobile performance/reduced-motion rules and previous cloud-sync improvements. Service-worker shell cache: v61.
+
+Deploy the entire contents of site/ to the existing web root. Back up the live site first. Reload after the service worker activates; close/reopen existing tabs if the old version remains. Do not clear site storage when there are unsynced changes. Test the real production site with an actual account: homepage, product pages, marketplace, seller/admin pages, login and checkout. The included local tests used simulated product data; external service performance and authenticated/payment flows were not verified.
+
+The previous HTTP 500 is a Supabase/backend issue and is not guaranteed to be fixed by the design changes. See STATE-SYNC-500-README.txt.

@@ -1,0 +1,14 @@
+SaleEarn Notification Bell + Inbox Update
+Date: 2026-12-27
+
+Changes
+- Replaced the colored bell emoji with a simple currentColor outline bell for desktop and mobile. The unread-count badge remains, since it communicates unread status.
+- Added category chips to the notification panel: All, Launches, Sales, Sellers, Messages, Offers, People, and Updates. All is always present; other chips appear only when the current user's visible inbox actually contains that category. Each chip shows a count.
+- Categories are derived from notification event types and content. The notification list remains scoped to the signed-in user/admin using the existing visibility rules; filters do not widen access. The selected category resets when the account or role changes.
+- Removed the 40-item display cap so older notifications are reachable by scrolling. Improved panel sizing, mobile wrapping, row spacing, text wrapping, and touch targets. Escape still closes the dialog and returns focus to the bell.
+- Updated the notification stylesheet version and service-worker shell cache to v72.
+
+Validation
+- Syntax check passed for 110 inline scripts and 18 project JavaScript files.
+- Local Playwright mocks covered seller/admin category availability, 42 notifications, filter selection/counts, account-specific visibility, Escape/focus behavior, 390px mobile width, light and dark themes, and no horizontal overflow. No browser page errors occurred in these checks.
+- No live notifications, user accounts, or production backend were modified or queried. The provided project does not include notification-backend source; this update changes the inbox presentation and client-side filtering only.

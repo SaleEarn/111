@@ -1,0 +1,22 @@
+Sale Earn — Seller Delivery Link Check
+
+What changed
+- A supported HTTPS share URL is now shown as “Link format looks good · access not checked,” not as a generic access error.
+- Each delivery link has Test link and How to fix actions.
+- Test link opens a guided signed-out/private-window check. The seller records whether the correct file opened, a sign-in/access prompt appeared, the page was unavailable/wrong, or the result was unclear.
+- Google Drive help follows the supplied screenshots: open Share, change General access from Restricted to Anyone with the link, keep Viewer, select Done, copy the link, then test signed out. A matching illustrative share panel is included.
+- Other supported hosts get provider-neutral sharing and fresh-link instructions; unavailable links get separate restore/replace steps.
+- Continuing or publishing requires each current link to have a recorded successful guest-window check. Editing a URL clears that link's result.
+- The guide is responsive, supports the existing light/dark theme, keyboard focus/Escape, and reduced-motion preferences.
+- Removed the page-wide mutation observer from the enhancement script; it now hooks only the app render functions and schedules lightweight link-form enhancement. This avoids repeatedly scanning the whole document during route changes.
+- Verified the edit flow locally: Continue from the product-information step changes the edit route and renders the Files & Details form.
+- Bumped the service-worker cache and added the new assets so deployed clients can receive the update.
+- Cache-busted the latest render-hook fix so browsers do not keep the previous script.
+
+Verification boundary
+This ZIP contains a static front end and no delivery-link verification API or provider credentials. Browser security prevents this page from inspecting another provider's private sharing state or reliably distinguishing a real file from a provider login/error page. Sale Earn therefore does not claim automatic verification: the recorded “Guest-window check passed” is the seller's explicit result after opening the exact link while signed out. URL format checks are only syntax/provider checks.
+
+Automatic verification would require a separately deployed server-side checker, with provider-specific APIs where available and strict host/redirect/network protections. Do not add an unrestricted URL-fetch proxy; that could expose the service to server-side request forgery.
+
+Deployment
+Deploy the complete contents of this site folder to the existing site root, preserving the new files under assets/js. Back up the current deployment first. This archive has not been deployed to saleearn.com. Verify the signed-out link flow on staging with a real seller account before release.

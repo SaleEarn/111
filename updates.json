@@ -1,0 +1,65 @@
+[
+  {
+    "id": "seller-listing-chat-2026-12",
+    "date": "2026-12-15",
+    "title": "Ask SaleEarn understands listing requests",
+    "summary": "Describe a product in English, Hindi or Hinglish and ask for a title, description or tags. The chat carries the product details you share through the same conversation.",
+    "highlight": "Suggestions use the facts you provide. Review every claim before publishing.",
+    "action": "chat",
+    "actionLabel": "Ask SaleEarn"
+  },
+  {
+    "id": "seller-product-workspace-2026-12",
+    "date": "2026-12-15",
+    "title": "Manage listings in one place",
+    "summary": "Switch between Live Products, Drafts and Recycle Bin, then search and review the listing you need.",
+    "highlight": "Check changes before saving or removing a listing.",
+    "action": "products",
+    "actionLabel": "Open My Products"
+  },
+  {
+    "id": "seller-workspace-search-2026-12",
+    "date": "2026-12-15",
+    "title": "Find seller tools faster",
+    "summary": "Search across seller pages, common tasks and matching product listings from the workspace sidebar.",
+    "highlight": "Search for products, orders, payouts, ads or settings.",
+    "action": "overview",
+    "actionLabel": "Open seller overview"
+  },
+  {
+    "id": "seller-store-designer-2026-12",
+    "date": "2026-12-15",
+    "title": "Preview your storefront before sharing",
+    "summary": "Choose a storefront layout, adjust its look and review the preview before sharing your public store.",
+    "highlight": "The designer preview is separate from public listing details.",
+    "action": "store-design",
+    "actionLabel": "Open store designer"
+  },
+  {
+    "id": "seller-notification-center-2026-12",
+    "date": "2026-12-15",
+    "title": "See important alerts at a glance",
+    "summary": "The notification bell brings unread workspace alerts together so you can review what needs attention.",
+    "highlight": "The badge shows the unread count; open an alert to review its details.",
+    "action": "notifications",
+    "actionLabel": "Open notifications"
+  },
+  {
+    "id": "seller-follower-product-alerts-2026-12",
+    "date": "2026-12-15",
+    "title": "Send product alerts to eligible followers",
+    "summary": "Choose a published product in My Followers to send a secure in-app alert to eligible signed-in followers.",
+    "highlight": "The secure service and current eligibility rules still apply.",
+    "action": "followers",
+    "actionLabel": "Open My Followers"
+  },
+  {
+    "id": "seller-feature-request-2026-12",
+    "date": "2026-12-15",
+    "title": "Share your next feature idea",
+    "summary": "Send a feature request from My Ads so your suggestion reaches the existing admin collaboration queue.",
+    "highlight": "The existing service and daily limits still apply.",
+    "action": "ads",
+    "actionLabel": "Open My Ads"
+  }
+]

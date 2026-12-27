@@ -1,0 +1,55 @@
+Sale Earn: product URL and guest order handoff — 2026-12-22
+
+What changed
+- New shared product URLs include a reversible encoding of the unique product ID,
+  for example /product/same-product--pid-<id-token>. Identical titles therefore
+  have different URLs. The ID, not the name, determines which product opens.
+  A previously shared new-format link still resolves after a title change or
+  when the public catalog has not loaded yet.
+- Existing ID links, uniquely resolvable old title links, and old hash-suffixed
+  links continue to work when the corresponding product data is available.
+  Old title-only links cannot identify a particular product if multiple products
+  have the same title. They are not deliberately redirected to a random product.
+  Old links based on a former name may not resolve after a rename: there is no
+  historical slug mapping in the supplied files.
+- A successful guest checkout stores a local receipt and clearly says that the
+  server order and email have not been confirmed. The customer is told not to
+  pay again. Starting a signed-in purchase also clears stale guest checkout data.
+- Route asset cache version and service-worker shell version were updated.
+
+IMPORTANT: guest orders and Gmail delivery are NOT fixed end-to-end in this ZIP.
+This ZIP contains the frontend only. The existing Cashfree/Supabase Edge Function
+source, payment webhook, email service and actual database schema are absent.
+A guest cannot use the frontend's authenticated financial sync; the included
+FIX-ORDERS-BUYER-ID.sql explicitly requires a buyer identity, so do not treat it
+as a guest-order fix or weaken authentication/RLS to bypass it. Local storage is
+not a durable order or proof that an email was delivered.
+
+Backend work required before enabling reliable guest purchases:
+1. Supply the actual sources and schema for cashfree-create-order,
+   cashfree verification/cancellation, webhook, send-transaction-emails,
+   se_checkout.attempts, public.orders, triggers and relevant RLS policies.
+2. Have the trusted server create and persist the checkout attempt using the
+   guest's validated email; derive product, seller, price and coupon on the
+   server. Use a payment-provider order ID and unique idempotency keys, not a
+   guessable hash of the email as an account identity.
+3. Verify payment against Cashfree on the server and reconcile signed webhooks.
+   Atomically and idempotently create/update the single canonical order and any
+   ledger entries using the real schema, permitting a nullable authenticated
+   buyer or a separate guest identity as appropriate. Never trust browser
+   'SUCCESS', totals, seller, delivery links or email-delivery claims.
+4. Queue the confirmation email from the trusted server once the verified
+   order is durable; retry safely without duplicate fulfilment. For access,
+   use a secure, expiring, unguessable server-issued link and appropriate
+   email verification instead of granting access based on email text alone.
+   Record delivery-provider acceptance separately from actual inbox delivery.
+5. Apply reviewed, backed-up database migrations, deploy backend and webhook,
+   configure email service, then test on staging with real test credentials:
+   logged-out Gmail checkout, success, cancel, interrupted browser, duplicate
+   callbacks/webhooks, email failure/retry, order/seller/admin visibility,
+   and signed-in checkout. Do not deploy a partial backend fix as complete.
+
+Validation performed locally: JavaScript syntax checks; isolated route tests for
+same-name products, Unicode IDs, renamed product, unloaded catalog, old hashed
+and raw-ID links, and ambiguous title-only links. No live payment, backend,
+email, end-to-end browser checkout, or deployment was performed.

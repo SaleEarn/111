@@ -1,0 +1,12 @@
+SaleEarn mobile + dark UI update (2026-12-20)
+
+This package includes the requested seller-workspace UI changes:
+- Improved mobile spacing, readable dark-theme text, and clearer controls/icons.
+- Moved “How to list a product” before the product tabs and paired it with New Product.
+- Routed the published-product Boost action to the product promotion chooser.
+- Split delivery-link testing into two steps: instructions/open in a new tab first, then result choices.
+- Updated the service-worker cache version and cached asset URLs for the changed UI files.
+
+Scope note: these are website UI/code changes. This package does not modify Supabase
+schema/data or claim that the earlier database/API console errors are fixed. No live
+site deployment was performed here.

@@ -1,0 +1,22 @@
+Sale Earn — loading, seller dashboard, Partner Earnings and Admin Orders
+
+Frontend changes in this package
+- Replaced the unrelated product-page startup skeleton with a compact branded loading state and existing connection/retry fallback. Real content still requires network and JavaScript.
+- Seller Orders no longer displays unverified local/cached rows while the report is loading. The list uses the current account's server-confirmed order report and runtime-only normalized orders. The empty onboarding hint waits for both sources before claiming there are no orders.
+- Seller dashboard renders after shared account state is restored without waiting for the entire normalized orders/payouts request. Confirmed balances and sales still come from their existing server snapshot. No local figures are promoted to actual balances.
+- Partner Earnings deduplicates in-flight requests across page rerenders, briefly reuses account- and preview-scoped results, supports a forced refresh, and displays a retryable error if a request times out. It still enrolls before requesting the report.
+- Admin order IDs can appear as soon as the authenticated order query finishes, independently of payout errors. A matching account's displayed user ID is used when available; otherwise its actual recorded ID is displayed. No ID is guessed from email or order ID.
+- Service worker cache version bumped to v66; seller dashboard script URL version bumped.
+
+Important limitations
+- This archive contains the frontend, not the live database, Supabase RPC sources, checkout functions or deployment access. It has not been deployed to saleearn.com.
+- A record whose server buyer_id and trustworthy account mapping are missing cannot be fixed or recovered by frontend code. It will remain ID unavailable. Do not invent IDs or disable RLS. Check Supabase orders, checkout attempts, appropriate server logs and the buyer ID trigger with a backup and review. Included FIX-ORDERS-BUYER-ID.sql was already supplied in the archive; it is not applied by this package and does not backfill historical rows. Review against the actual schema before applying.
+- If se_order_report_snapshot, se_partner_enroll, se_partner_report, se_seller_money_snapshot, or shared state fails/is slow on Supabase, investigate backend logs, function definitions, indexes and permissions. A frontend cannot guarantee instant loads or resolve server timeouts. Do not bypass authorization.
+- Hard refresh or reopen the PWA after deployment to activate the updated service worker. Back up and deploy the contents of site/ to the existing site root, preserving paths. Staging first is recommended.
+
+Tests performed locally
+- JavaScript syntax checks for inline scripts and modified external scripts.
+- Isolated simulated tests: confirmed orders vs stale local rows; account switch isolation; partner request deduplication, cache and forced refresh; customer ID mapping.
+- Local browser smoke test with external requests blocked: public homepage rendered without JavaScript page errors. This was not an authenticated or live backend test.
+
+After deployment, test logged-in seller overview, Orders, partner overview/link/history/refresh, account switching and Admin Orders (including a buyer whose ID is saved), plus failure/retry paths on staging. Inspect network timing and server logs for the remaining delays.

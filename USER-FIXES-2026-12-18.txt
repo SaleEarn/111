@@ -1,0 +1,8 @@
+SaleEarn — account loading and chatbot fixes
+
+- The signed-out welcome screen is also used while the session is being checked. The login buttons stay hidden until the session check completes, so a signed-in visitor is not asked to sign in prematurely. The light welcome stylesheet now loads in the page head.
+- The chatbot and its backdrop are hidden on the sign-in/session-check screen; an open chat is closed when that screen appears. It remains available on public marketplace pages.
+- Expanding Explore updates gives the topics list available space and makes the list independently scrollable instead of clipping it on small screens. The message composer remains visible.
+- Updated local asset versions and the service-worker cache version.
+
+Checks: Mobile-size Chromium tests used a simulated session and local website files. Checked loading-to-signed-out transition, opening the sign-in dialog, hiding the chatbot, opening and scrolling all four public guide categories, and advancing a guide slide. No production deployment or live authenticated/backend test was performed. Please verify with real guest and signed-in accounts on staging before deployment.

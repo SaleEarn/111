@@ -1,0 +1,13 @@
+SaleEarn – smooth panels update
+
+Changes
+- The original seven workspace updates remain available through a persistent, shining button immediately beside the seller dashboard notification bell. It opens the existing update carousel from the first update.
+- Explore updates feature-guide previews now have lightweight, looping illustrative motion, with a pause/play control. The guide panel is wider on desktop and responsive on smaller screens.
+- The updates shortcut and panels support the existing light and dark themes. Reduced-motion preferences disable decorative animation.
+- Existing notification and guide actions are unchanged. The illustrations do not perform real account actions.
+
+Deploy
+Upload the contents of this site folder to your existing hosting root, preserving paths. In particular, deploy index.html, assets/js/seller-dashboard-polish.js and assets/js/saleearn-motion-polish.css together. The included complete site preserves the original folder structure.
+
+Testing note
+The guide interactions, seven-slide carousel, pause/play, responsive widths and reduced-motion behavior were checked locally in an isolated interface harness; account-dependent integrations were not tested against a live account. Test on your own hosting and account after deployment.

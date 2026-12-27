@@ -1,0 +1,7 @@
+PARTNER PROMOTION UPDATE
+
+- Partner Insights > Grow your referred community > Promote now opens a bilingual Instagram/ChatAutoDM and YouTube referral promotion guide with step navigation and the current manager's own referral link.
+- Promotion Media is accessible from the overview card and the promotion chooser. It opens the existing Partner Earnings media library, which still uses the existing server permissions and catalog.
+- The Partner insights sidebar brand and the new Partner Earnings back button return to the Partner Earnings overview.
+- No database changes are included. The existing authenticated manager report, partner enrollment and promotion catalog RPCs must be configured as before. Test the flows with a real authorized account after deployment; the guide itself was tested locally using a mock referral link.
+- Promotion Media now has a persistent Back to Partner Earnings button, including while loading, in media details, and when the catalog is unavailable.

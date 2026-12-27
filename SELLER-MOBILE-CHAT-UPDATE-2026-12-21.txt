@@ -1,0 +1,13 @@
+SaleEarn — seller dashboard, mobile and assistant update
+
+What changed
+- Seven-day net-sales amounts no longer use clipped/ellipsized labels. The chart scrolls within its card when needed, opens at the most recent day and signals when scrolling is available. The accessible chart label includes each day's amount.
+- Targeted mobile fixes for the seller workspace and chart, including narrower cards and flexible section headings. Existing responsive styles remain in place.
+- Ask SaleEarn now responds to common seller questions about designing a store, what to sell and how to sell. It can show a signed-in seller's verified all-time sales count, gross, commission, net, available balance and paid payouts from the existing canonical server snapshot. Exact profit is not guessed when costs are unavailable. The assistant is rule-based, not an AI model.
+- Normal order-report and canonical-money background refresh intervals were reduced from every 15 seconds to every 60 seconds while the relevant page is visible. Existing manual, focus/online and transaction-triggered refreshes are retained. Background figures may take up to a minute to refresh.
+- Updated the shell service worker cache version and added the new stylesheet to its shell cache.
+
+Deployment and checks
+- Deploy the complete contents of this site folder to the existing host; preserve the existing backend, domain and environment configuration. No database schema or payment logic is included or changed in this update.
+- The seller totals depend on the existing authenticated se_seller_money_snapshot backend with moneyVersion 28 and a complete seller history. If it is unavailable or incomplete the assistant does not guess figures. Only the signed-in seller's own matching snapshot is shown, not an admin preview of someone else.
+- Local tests covered assistant intents, cached and unavailable/mismatched account data, date-range refusal, chart labels in light/dark at 320, 375, 768 and 1366 pixels, and a mobile home-page smoke test. Real seller login, production backend, order/payout/payment paths, and every page/device were not testable here and should be verified in staging before production deployment.

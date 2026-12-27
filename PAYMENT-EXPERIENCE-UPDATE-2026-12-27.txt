@@ -1,0 +1,31 @@
+Sale Earn — checkout speed and trust UI update
+Date: 27 December 2026
+
+Frontend changes
+- Warm the Cashfree checkout SDK in the background when a buyer opens the
+  payment review panel, so its download overlaps with reviewing the order.
+  The warmup is skipped when no Cashfree App ID is configured or the browser
+  reports data-saving mode. It does not block the review panel; a failed
+  background load can be retried when the buyer continues.
+- Reworked the buyer payment review panel into a clear product, buyer details,
+  coupon, amount due, policy, and payment-verification sequence.
+- Added responsive light/dark styling, visible keyboard focus, accessible dialog
+  labeling, and a clear intermediate checkout-loading state.
+- Preserved Cashfree order creation, server verification, coupon handling,
+  eligibility checks, and existing payment callbacks. No gateway verification
+  or authorization checks were bypassed or weakened.
+- Bumped the service-worker shell cache version for deployment.
+
+Validation and limits
+- This package changes frontend files only. The live site, Supabase functions,
+  gateway account, and production payment flow were not accessible here.
+- SDK warmup can shorten client-side wait, but cannot make network or backend
+  response times instantaneous. Test the real flow on staging with Cashfree
+  sandbox credentials before deploying.
+- Main index.html remains large (about 2.5 MB); safely splitting legacy inline
+  scripts/styles needs a separate regression-tested project.
+
+Deployment
+- Back up the current site, then upload the complete archive contents to the
+  existing hosting root, preserving paths. Test buyer checkout at desktop and
+  mobile widths with an authorized sandbox account before production use.

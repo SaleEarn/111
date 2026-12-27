@@ -1,0 +1,16 @@
+SaleEarn Dashboard + Product CTA Update
+Date: 2026-12-27
+
+What changed
+- Product pages now show a fixed, bottom-right “Buy Now · price” action on desktop after the inline purchase button leaves view. On narrow screens it becomes a full-width bottom action. It is hidden while the inline button is visible, respects reduced-motion preferences, and keeps using the existing buyNow()/purchased-product handlers and verified checkout flow.
+- Seller order history now has an explicit Refresh control. Refresh requests are coalesced, wait behind an already-running initial read, and then fetch a fresh report. Duplicate automatic reads are throttled; timed-out report requests are aborted and account changes cancel stale reads.
+- Product traffic totals keep a short in-memory cache and a session-only cache of aggregate counts. A matching account sees its last totals immediately while one fresh aggregate RPC runs. Manual refresh fetches fresh values; account changes clear mismatched cached totals. No customer/order details are persisted in this cache.
+- Added clear loading, refresh, retry, and saved-data status feedback. Updated the traffic asset versions and bumped the service-worker cache to v69.
+
+Validation
+- JavaScript syntax check passed for 110 inline scripts and 18 project JavaScript files.
+- Local Playwright checks covered desktop and 390px mobile layouts, product sticky-button visibility/placement, refresh deduplication, traffic cache/reload/account switching, checkout-panel open responsiveness, and Cashfree SDK retry behavior. No browser page errors or horizontal overflow were observed in the tested states.
+- Checkout and RPC tests were local mocks only. No production payment was made and no live backend/database was called.
+
+Backend scope
+This supplied project contains the frontend but not the Supabase function/database source or production access. The update reduces repeated reads and shows cached aggregate traffic while refreshing; it does not change server-side query execution or claim measured production latency improvements. To optimize the RPC itself, provide the backend function/SQL source or the appropriate project access.

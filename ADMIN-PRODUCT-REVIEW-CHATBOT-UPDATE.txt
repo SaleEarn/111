@@ -1,0 +1,16 @@
+SaleEarn update — Admin product review, warnings, sorting and chatbot
+
+Included
+- Product Check defaults to newest-first and offers oldest-first sorting.
+- Admin product detail has a product-specific Reject action beside Share, using the required-reason rejection dialog.
+- Admin product review controls are clearer and include a product-linked Send warning dialog. Notices use the existing seller warning workflow and appear in Seller Warnings & support.
+- SaleEarn help chat recognizes more common Hindi/Hinglish and English misspellings and returns relevant guidance for understood questions.
+- Responsive layouts and service-worker asset caching updated for the new review UI.
+
+Verification
+- JavaScript syntax checks passed for the new review script, chat enhancements and service worker.
+- Local browser checks passed for newest/oldest sorting, rejection reason validation, product-linked warning creation, public product detail rejection control, and a 390px mobile viewport with no horizontal overflow.
+- Chat smoke tests passed for “my prodect not publsh” and “what is letest update”.
+
+Deployment note
+This package contains the website changes; it has not been deployed to the live domain. Existing backend behavior and notification delivery are unchanged beyond the current warning workflow.

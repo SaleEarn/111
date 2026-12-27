@@ -1,0 +1,16 @@
+Sale Earn — UI and performance update
+Date: 2026-12-27
+
+Changes
+- Refined the public product detail layout: a shorter purchase panel, separate included-files / FAQs / seller / support sections, and clearer mobile spacing.
+- Added light and dark styles for product pages and marketplace cards; kept product-image proportions and made the seller link keyboard reachable.
+- Limited first paint of product reviews to 8; “Show more” appends 8 at a time while the displayed rating still uses all reviews.
+- The mobile fixed Buy button stays hidden while the main Buy button is visible and appears after scrolling it out of view. Tablet/desktop duplicate floating CTA is hidden.
+- Related products now use one bounded pass. Notification safety polling is less frequent (60 seconds for event scanning, 30 seconds for bell refresh); immediate save/visibility hooks remain.
+- Existing Supabase traffic batching/tracker files from the previous pass are preserved and unchanged in this update.
+
+Checks
+- JavaScript parse checks passed for all 110 inline scripts and the edited dashboard helper.
+- Chromium previews were checked at 1440px, 768px, 390px and 320px, in light/dark and expanded-description states. No horizontal overflow, console errors, failed resources, or unintended overlay intersections were reported. The initial description is intentionally clamped behind the “More...” control; the expanded state was separately checked.
+- Local interaction checks passed: mobile sticky CTA hides while the main CTA is in view, appears after scrolling, and review pagination reaches all items without injecting review text as markup.
+- This package was not deployed to the live website. Production hosting/cache behavior and live-account checkout flows still require a deploy/staging smoke test.

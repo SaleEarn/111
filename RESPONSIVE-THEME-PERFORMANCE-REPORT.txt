@@ -1,0 +1,67 @@
+SALE EARN — RESPONSIVE, THEME & PERFORMANCE UPDATE
+Date: 20 December 2026
+
+KYA IMPROVE KIYA
+1. Mobile home page: category cards ko compact two-column layout, footer ko
+   two-column layout aur chhoti screens ke liye flexible spacing di hai.
+   Buttons aur content ko existing functionality ke saath rakha gaya hai.
+2. Tablet breakpoint: 768px ke aas-paas desktop aur mobile navigation ek saath
+   dikh rahi thi, jisse ek bada icon page ko cover kar sakta tha. Breakpoint
+   par sirf sahi navigation dikhne ka fix add kiya.
+3. Dark/light: homepage/app ke mobile aur desktop header mein theme switch
+   diya. Setting save hoti hai; pehli visit par device theme follow hoti hai.
+   Existing account appearance settings aur saved preference ko rakha hai.
+   Static pages par saved choice follow hoti hai. Static description link ka
+   color ab device setting ke bajay chosen theme se match karta hai.
+4. Loading state: catalog load fail hone par home par galat 'No products'
+   message dikhane ke bajay error aur 'Try again' button diya; load ke dauran
+   loading message aur sach mein empty hone par empty message dikhata hai.
+5. Keyboard & motion: focus indication, keyboard se footer links open karna,
+   theme control ke accessible labels aur reduced-motion preference support.
+6. Performance: header mein 512px/250,425-byte logo ke bajay existing 96px/
+   14,781-byte logo use kiya. Dashboard app observer ke repeated refreshes
+   ko ek animation frame mein combine kiya. Original large logo retain hai
+   jahan zaroori hai. Ye targeted optimization hai, speed guarantee nahi.
+7. Offline caching: service worker ab navigation pages ko unke apne URL par
+   store karta hai; homepage cache dusre pages se overwrite nahi hota.
+   Offline uncached static detail page par galat homepage show nahi hota.
+   Cache version update kiya gaya hai.
+
+TESTING
+- Browser checks: 320, 390, 600, 767, 768, 800, 900, 1024 aur 1440px;
+  homepage ka light/dark, marketplace, sign-in screen, catalog aur example
+  product page inspect kiye. Tested views mein page-level horizontal overflow
+  nahi tha. Theme switch/reload persistence aur footer keyboard navigation check
+  kiya.
+- 31 static index pages ko 320px aur 1440px par open kiya; HTTP response,
+  horizontal overflow aur loaded image failures check kiye.
+- 109 inline JavaScript blocks aur external JS files ke syntax checks kiye;
+  browser page-error checks mein koi JavaScript page error nahi mila.
+- Service worker ke URL-based caching aur offline fallback ko simulated test
+  mein check kiya. Ye real production browser/PWA installation ka substitute nahi.
+
+ZAROORI LIMITATIONS / DEPLOYMENT
+- Local preview mein Supabase/CDN resolve nahi hua. Isliye live product data,
+  login/account, seller/admin workspace, payment, order aur delivery flow ko
+  end-to-end verify nahi kiya ja saka. Publish se pehle real domain par apne
+  authorized test accounts aur payment sandbox se inhe check karein.
+- Existing official-domain restriction preserve ki gayi hai: app sirf HTTPS
+  saleearn.com par chalti hai. Testing ke liye local preview mein response-only
+  temporary bypass use hua; delivered files mein restriction nahi hatayi.
+- Puri site folder ko existing hosting root mein upload karein, including
+  assets, seo.css aur service-worker.js; existing route/404 configuration aur
+  backend settings retain rakhein. Existing visitor caches ko refresh hone mein
+  ek visit lag sakti hai. Deployment se pehle backup lena recommended hai.
+- Main index.html ab bhi lagbhag 2.4 MB hai aur ismein bahut saare legacy
+  inline styles/scripts hain. Poore architecture ko risk-free tarike se
+  split/deduplicate karne ke liye alag staging audit aur authenticated regression
+  testing zaroori hai. Kisi device/network par zero lag ki guarantee nahi hai.
+
+CHANGED FILES
+index.html
+seo.css
+service-worker.js
+assets/js/seller-dashboard-polish.js
+assets/js/saleearn-accessibility-pass.css (new)
+assets/js/saleearn-accessibility-pass.js (new)
+RESPONSIVE-THEME-PERFORMANCE-REPORT.txt (this file)

@@ -1,0 +1,16 @@
+SaleEarn update — Dark-mode favorites and page-aware chat
+
+Included
+- Fixed the saved/favorite heart contrast in dark mode so the outline is visible against dark product artwork.
+- Refreshed chatbot suggestions for the seller workspace, marketplace, account, cart and key seller pages. Each page now offers six focused questions with matching emoji icons.
+- The suggestion panel refreshes when the user changes pages, so it follows the current page rather than showing stale questions.
+- Improved typo handling for common Hinglish and English misspellings. For example, “wher do i check my ordres” now opens the seller's order guidance instead of asking which products they mean.
+- Adjusted the chat panel so six prompts fit cleanly on desktop and display in a two-column grid on mobile.
+
+Verification
+- JavaScript syntax checks passed for the modified chatbot and responsive-fixes scripts.
+- Local browser checks passed for six overview and add-product-step prompts, prompt answers, the misspelled order question, desktop and mobile layouts, and the dark-mode heart color.
+- Marketplace data was not available in the local preview, so the favorite icon was also checked with a temporary browser-only visual fixture.
+
+Deployment note
+This is an updated source package; it has not been deployed to the live website. Live account, marketplace data and backend behavior still need verification after deployment.
