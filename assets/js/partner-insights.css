@@ -1,0 +1,92 @@
+/* Partner Insights: full-width, responsive manager workspace and referral promotion UI. */
+.sem.sm-manager{width:calc(100% - 40px);max-width:1600px;grid-template-columns:248px minmax(0,1fr);gap:26px;margin:22px auto 0}
+.sm-manager .sm-manager-side{border-radius:16px;box-shadow:0 8px 28px rgba(35,32,68,.055)}
+.sm-manager .sm-manager-main{padding-top:4px}
+.sm-manager .sm-workspace-header{padding:20px 22px;margin:0 0 18px;border:1px solid var(--sm-line);border-radius:16px;background:var(--sm-card);box-shadow:0 8px 28px rgba(35,32,68,.045)}
+.sm-manager .sm-workspace-header h1{font-size:clamp(26px,2.5vw,34px);letter-spacing:-1px}
+.sm-manager .sm-panel-tools{padding:0 2px;margin-bottom:20px}
+.sm-manager .sm-simple-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.sm-manager .sm-summary-tile{min-height:148px;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(35,32,68,.04);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.sm-manager .sm-summary-tile:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(56,45,122,.09)}
+.sm-manager .sm-share-callout{gap:18px;border:1px solid color-mix(in srgb,#6355df 22%,var(--sm-line));border-left:4px solid #6355df;border-radius:16px;padding:22px 24px;background:linear-gradient(110deg,color-mix(in srgb,#6355df 8%,var(--sm-card)),var(--sm-card) 72%);box-shadow:0 8px 24px rgba(56,45,122,.055)}
+.sm-manager .sm-callout-icon{width:50px;height:50px;border-radius:14px}
+.sm-manager .sm-callout-copy{min-width:0}
+.sm-manager .sm-callout-copy .sm-guide-kicker{margin-bottom:5px}
+.sm-manager .sm-share-callout h2{font-size:19px;letter-spacing:-.3px;margin:0 0 5px}
+.sm-manager .sm-share-callout p{font-size:13px;line-height:1.55}
+.sm-manager .sm-share-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto}
+.sm-manager .sm-share-callout .sm-share-actions .sm-btn{margin:0;min-height:44px;border-radius:10px;padding:10px 14px}
+.sm-manager .sm-card{border-radius:16px;padding:24px;border:1px solid var(--sm-line);box-shadow:0 8px 24px rgba(35,32,68,.045)}
+.sm-manager .sm-card h2{font-size:19px;letter-spacing:-.25px}
+.sm-manager .sm-share-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:18px 0 8px}
+.sm-manager .sm-share-row textarea{width:100%;min-height:54px;height:54px;padding:11px 14px;border:1px solid var(--sm-line);border-radius:10px;background:var(--bg);color:inherit;font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;resize:none;overflow-wrap:anywhere;white-space:pre-wrap}
+.sm-manager .sm-share-row .sm-btn{min-height:50px;border-radius:10px;padding:10px 16px}
+.sm-manager .sm-referral-link-intro{max-width:760px;line-height:1.65}
+.sm-manager .sm-guide-trigger{border-color:color-mix(in srgb,#6355df 28%,var(--sm-line));color:#5546c8;background:color-mix(in srgb,#6355df 6%,var(--sm-card));font-weight:650}
+.sm-manager .sm-guide-trigger:hover{background:color-mix(in srgb,#6355df 12%,var(--sm-card));border-color:#8c80e8}
+.sm-manager .sm-referral-guide{margin:0 0 24px;padding:24px;border:1px solid var(--sm-line);border-radius:16px;background:var(--sm-card);box-shadow:0 8px 26px rgba(35,32,68,.05);scroll-margin:18px}
+.sm-manager .sm-referral-guide-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.sm-manager .sm-guide-kicker{display:block;color:#6759ce;font-size:10px;font-weight:800;letter-spacing:1.25px;line-height:1.4}
+.sm-manager .sm-referral-guide-top h2{font-size:21px;margin:6px 0 7px;letter-spacing:-.4px}
+.sm-manager .sm-referral-guide-top p{max-width:780px;margin:0;color:var(--sm-muted);font-size:14px;line-height:1.6}
+.sm-manager .sm-guide-language{display:flex;flex-shrink:0;gap:3px;padding:4px;border:1px solid var(--sm-line);border-radius:11px;background:color-mix(in srgb,var(--sm-card) 88%,#6355df 12%)}
+.sm-manager .sm-guide-language button{border:0;border-radius:8px;min-height:36px;padding:7px 12px;background:transparent;color:var(--sm-muted);font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.sm-manager .sm-guide-language button[aria-pressed=true]{background:#6355df;color:white;box-shadow:0 2px 6px rgba(41,32,120,.2)}
+.sm-manager .sm-referral-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sm-manager .sm-referral-step{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:16px;border:1px solid var(--sm-line);border-radius:12px;background:color-mix(in srgb,var(--sm-card) 95%,#6355df 5%)}
+.sm-manager .sm-referral-step-number{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:#eeeaff;color:#594bc5;font-size:13px;font-weight:800}
+.sm-manager .sm-referral-step h3{margin:2px 0 5px;font-size:14px;line-height:1.4}
+.sm-manager .sm-referral-step p{margin:0;color:var(--sm-muted);font-size:13px;line-height:1.6}
+.sm-manager .sm-referral-example{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:15px 16px;border:1px dashed color-mix(in srgb,#6355df 45%,var(--sm-line));border-radius:12px;background:color-mix(in srgb,#6355df 5%,var(--sm-card))}
+.sm-manager .sm-referral-example p{margin:5px 0 0;color:var(--sm-muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.sm-manager .sm-referral-example strong{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+.sm-manager .sm-referral-example .sm-btn{flex-shrink:0;min-height:42px;border-radius:9px}
+.sm-manager .sm-referral-note{margin:12px 0 0;color:var(--sm-muted);font-size:12px;line-height:1.6}
+.sm-manager .sm-referral-note strong{color:var(--ink)}
+.sm-manager .sm-guide-steps{line-height:1.85}
+:root[data-theme=dark] .sm-manager .sm-share-callout{background:linear-gradient(110deg,color-mix(in srgb,#8276ff 14%,var(--sm-card)),var(--sm-card) 72%)}
+:root[data-theme=dark] .sm-manager .sm-referral-step-number{background:#302b50;color:#c5bcff}
+:root[data-theme=dark] .sm-manager .sm-guide-trigger{color:#c6beff}
+@media(max-width:1150px){
+ .sem.sm-manager{grid-template-columns:220px minmax(0,1fr);gap:18px;width:calc(100% - 32px)}
+ .sm-manager .sm-simple-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+ .sm-manager .sm-share-callout{flex-wrap:wrap}
+ .sm-manager .sm-share-actions{margin-left:auto}
+}
+@media(max-width:900px){
+ .sem.sm-manager{display:block;width:calc(100% - 32px);max-width:820px;margin-top:16px}
+ .sm-manager .sm-manager-main{padding:0 0 96px}
+ .sm-manager .sm-workspace-header{padding:18px;margin-bottom:16px}
+}
+@media(max-width:640px){
+ .sem.sm-manager{width:calc(100% - 24px);margin-top:12px}
+ .sm-manager .sm-mobile-toolbar{margin-bottom:14px}
+ .sm-manager .sm-workspace-header{padding:16px;border-radius:14px;gap:12px;flex-direction:column}
+ .sm-manager .sm-workspace-header h1{font-size:26px}
+ .sm-manager .sm-role-label{align-self:flex-start}
+ .sm-manager .sm-panel-tools{margin-bottom:14px}
+ .sm-manager .sm-simple-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .sm-manager .sm-summary-tile{min-height:128px;padding:15px;border-radius:12px}
+ .sm-manager .sm-summary-tile strong{font-size:26px;margin:8px 0}
+ .sm-manager .sm-share-callout{align-items:flex-start;padding:16px;gap:12px;border-radius:14px}
+ .sm-manager .sm-callout-icon{width:42px;height:42px}
+ .sm-manager .sm-callout-copy{flex:1 1 calc(100% - 60px)}
+ .sm-manager .sm-share-actions{width:100%;margin:0;display:grid;grid-template-columns:1fr 1fr}
+ .sm-manager .sm-share-callout .sm-share-actions .sm-btn{justify-content:center;padding:9px 8px;font-size:12px}
+ .sm-manager .sm-card{padding:17px;border-radius:14px}
+ .sm-manager .sm-share-row{grid-template-columns:1fr 1fr}
+ .sm-manager .sm-share-row input{grid-column:1/-1;font-size:12px}
+ .sm-manager .sm-share-row textarea{grid-column:1/-1;min-height:72px;height:72px;font-size:12px}
+ .sm-manager .sm-share-row .sm-btn{min-width:0;padding:9px 8px;font-size:12px}
+ .sm-manager .sm-referral-guide{padding:17px;border-radius:14px}
+ .sm-manager .sm-referral-guide-top{flex-direction:column;gap:12px;margin-bottom:16px}
+ .sm-manager .sm-referral-guide-top h2{font-size:19px}
+ .sm-manager .sm-referral-steps{grid-template-columns:1fr;gap:9px}
+ .sm-manager .sm-referral-step{padding:13px}
+ .sm-manager .sm-referral-example{align-items:stretch;flex-direction:column;padding:13px}
+ .sm-manager .sm-referral-example .sm-btn{width:100%;justify-content:center}
+}
+@media(max-width:380px){
+ .sm-manager .sm-simple-stats{grid-template-columns:1fr}
+ .sm-manager .sm-share-actions{grid-template-columns:1fr}
+}

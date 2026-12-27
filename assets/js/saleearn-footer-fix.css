@@ -1,0 +1,11 @@
+/* Footer: accessible links, readable spacing and clearance for the mobile navigation. */
+#app .footer .footer-col a{font-size:14px;line-height:1.45;min-height:36px;display:flex;align-items:center;margin:0;color:#cbd5e5;text-decoration:none;overflow-wrap:anywhere}
+#app .footer .footer-col a:hover{text-decoration:underline;color:#fff}
+#app .footer .footer-col a:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px;border-radius:3px}
+#app .footer .footer-col b{display:block;margin-bottom:10px}
+#app .footer .footer-description{line-height:1.65}
+#app .footer .studio-footer{color:#cbd5e5}
+@media (max-width:767px){
+ #app .footer{padding-bottom:110px!important}
+ #app .footer .footer-col a{min-height:44px!important}
+}

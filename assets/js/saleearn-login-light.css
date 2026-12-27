@@ -1,0 +1,51 @@
+/* Light appearance for the signed-out welcome screen only.
+   Application logic, user settings, and the rest of the marketplace are unchanged. */
+.se-login-scene{background:#f5f3fa;color:#211c32}
+.se-login-scene .se-reel-card{background:#fff;border-color:#ddd7ec;box-shadow:0 8px 24px rgba(59,43,92,.12);color:#302a42}
+.se-login-scene .se-reel-card::after{box-shadow:inset 0 0 0 3px rgba(113,91,164,.025)}
+.se-login-scene .se-reel-top,.se-login-scene .se-reel-edition{color:#665c7a}
+.se-login-scene .se-reel-title{color:#302a42!important}
+.se-login-scene .se-reel-format{color:#716b7e}
+.se-login-scene .se-reel-count{color:#fff}
+.se-login-scene .se-reel-price{background:#f8f7fb;border-color:#edeaf3}
+.se-login-scene .se-reel-price strong{color:#6249bc!important}
+.se-login-scene .se-reel-price del,.se-login-scene .se-reel-price span{color:#766f81}
+.se-login-shade{background:radial-gradient(ellipse at center,rgba(250,249,253,.40) 5%,rgba(250,249,253,.56) 58%,rgba(244,241,250,.76) 100%)}
+.se-login-panel{background:rgba(255,255,255,.97);border:1px solid #e4e0ec;box-shadow:0 22px 65px rgba(49,35,83,.15),0 3px 12px rgba(49,35,83,.05)}
+.se-login-panel::before{background:linear-gradient(90deg,transparent,#c8baf4,transparent)}
+.se-login-brand{color:#292139}
+.se-login-logo{background:linear-gradient(145deg,#5c42c3,#7960df);border-color:#765fd3;box-shadow:0 5px 14px rgba(95,70,194,.22);color:#fff}
+.se-login-scene .se-login-panel h1{color:#211b30!important}
+.se-login-subtitle{color:#625d6d}
+.se-login-scene .se-login-button{background:#fff;color:#302740!important;border-color:#d8d2e1!important;box-shadow:none;cursor:pointer}
+.se-login-scene .se-login-button:hover{background:#f6f3fb;border-color:#b7a9d2!important}
+.se-login-scene .se-login-button.se-login-primary{background:#654bd1;color:#fff!important;border-color:#654bd1!important;box-shadow:0 5px 16px rgba(101,75,209,.22)}
+.se-login-scene .se-login-button.se-login-primary:hover{background:#553bbd;border-color:#553bbd!important}
+.se-login-button:focus-visible,.se-login-motion:focus-visible{outline-color:#654bd1}
+.se-login-note{color:#706a7c}
+.se-login-bottom{color:#625b70}
+.se-login-bottom p{background:rgba(255,255,255,.9);border:1px solid #e4e0ec;color:#625b70;text-shadow:none}
+.se-login-motion{background:rgba(255,255,255,.94);border-color:#ded8e9;color:#4f4265}
+/* Match the sign-in, sign-up and password-reset dialogs to the light gate. */
+body:has(.se-login-scene) #modalRoot .modal-bg{background:rgba(36,27,55,.42);backdrop-filter:blur(6px)}
+body:has(.se-login-scene) #modalRoot .modal{background:#fff!important;color:#211b30!important;border:1px solid #e4e0ec!important;box-shadow:0 24px 70px rgba(35,24,61,.24)!important;color-scheme:light}
+body:has(.se-login-scene) #modalRoot .modal h2,body:has(.se-login-scene) #modalRoot .field label{color:#292139!important}
+body:has(.se-login-scene) #modalRoot .muted{color:#625d6d!important}
+body:has(.se-login-scene) #modalRoot .field input{background:#fff!important;color:#211b30!important;border-color:#cbc5d5!important}
+body:has(.se-login-scene) #modalRoot .field input::placeholder{color:#77717f!important}
+body:has(.se-login-scene) #modalRoot .tabs{background:#f3f1f8!important;border-color:#e4e0ec!important}
+body:has(.se-login-scene) #modalRoot .tabs button{color:#5d5569!important;background:transparent!important}
+body:has(.se-login-scene) #modalRoot .tabs button.active{color:#fff!important;background:#654bd1!important}
+body:has(.se-login-scene) #modalRoot .btn,body:has(.se-login-scene) #modalRoot .password-toggle{background:#f8f7fa!important;color:#302740!important;border-color:#d8d2e1!important}
+body:has(.se-login-scene) #modalRoot .btn.primary{background:#654bd1!important;color:#fff!important;border-color:#654bd1!important}
+@media(max-width:640px){.se-login-subtitle{font-size:15px}.se-login-note{font-size:12px}}
+/* Keep the help launcher clear of dialog actions and its close button clear of tabs. */
+body:has(.se-login-scene):has(#modalRoot .modal) .se-tour-help{visibility:hidden}
+body:has(.se-login-scene) #modalRoot .tabs{margin-right:50px}
+@media(min-width:641px){.se-login-bottom p{margin-left:160px}}
+
+/* Hide the assistant for the entire sign-in and session-restoration screen. */
+body:has(.se-login-scene) .se-tour-help,
+body:has(.se-login-scene) .se-tour-help-menu,
+body:has(.se-login-scene) .se-help-backdrop{display:none!important}
+.se-login-scene .se-login-actions[hidden]{display:none!important}

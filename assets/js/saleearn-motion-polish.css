@@ -1,0 +1,33 @@
+/* Motion is illustrative: the previews never perform account actions. */
+.se-header-updates{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:44px;padding:0 13px;border:1px solid #d8cdfa;border-radius:12px;background:#f1ecff;color:#4932a3;font:750 12px/1.1 system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
+.se-header-updates:after{content:"";position:absolute;z-index:-1;inset:-50% auto -50% -55%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:translateX(0) rotate(18deg);animation:se-header-sheen 6s ease-in-out infinite;pointer-events:none}
+.se-header-updates-star{color:#6b4cde;font-size:16px}.se-header-updates:hover{transform:translateY(-1px);background:#e9e1ff;border-color:#b8a8ef}.se-header-updates:focus-visible,.se-guide-motion:focus-visible{outline:3px solid #8067e9;outline-offset:3px}
+@keyframes se-header-sheen{0%,30%{transform:translateX(0) rotate(18deg)}65%,100%{transform:translateX(550%) rotate(18deg)}}
+html[data-theme="dark"] .se-header-updates{background:#312a50;color:#f0eaff;border-color:#65558f}html[data-theme="dark"] .se-header-updates:hover{background:#40355f}html[data-theme="dark"] .se-header-updates-star{color:#cbbaff}html[data-theme="dark"] .se-header-updates:after{background:linear-gradient(90deg,transparent,rgba(229,214,255,.24),transparent)}
+/* Spacious dialog; the fixed footer stays reachable when content scrolls. */
+.se-workspace-updates-root .se-update-panel{width:min(800px,100%)}
+.se-guide-root .se-update-preview{width:min(620px,100%);position:relative}
+.se-guide-root .se-mini-window{overflow:hidden;transform:translateZ(0)}
+.se-guide-root .se-mini-body :is(.se-mini-heading,.se-mini-search,.se-mini-products,.se-mini-notice,.se-mini-chat-user,.se-mini-chat-reply,.se-mini-metrics>div,.se-mini-workspace-row){animation:se-guide-enter .5s cubic-bezier(.2,.7,.2,1) both}
+.se-guide-root .se-mini-body :is(.se-mini-search,.se-mini-notice:first-child,.se-mini-chat-user,.se-mini-metrics>div:nth-child(1),.se-mini-workspace-row){animation-delay:.09s}
+.se-guide-root .se-mini-body :is(.se-mini-products,.se-mini-notice:nth-child(2),.se-mini-chat-reply,.se-mini-metrics>div:nth-child(2)){animation-delay:.18s}
+.se-guide-root .se-mini-body .se-mini-metrics>div:nth-child(3){animation-delay:.27s}
+@keyframes se-guide-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.se-guide-root :is(.se-mini-glyph,.se-mini-notice.active,.se-mini-search,.se-mini-chat-reply,.se-mini-workspace-row){animation:se-guide-focus 7s ease-in-out infinite}
+.se-guide-root .se-mini-product .se-mini-thumb{animation:se-guide-float 7s ease-in-out infinite}.se-guide-root .se-mini-product:nth-child(2) .se-mini-thumb{animation-delay:.3s}.se-guide-root .se-mini-product:nth-child(3) .se-mini-thumb{animation-delay:.6s}
+@keyframes se-guide-focus{0%,18%,80%,100%{transform:translateY(0);opacity:1}38%,56%{transform:translateY(-2px);opacity:.82}}
+@keyframes se-guide-float{0%,20%,80%,100%{transform:translateY(0)}42%,55%{transform:translateY(-3px)}}
+.se-guide-motion{position:absolute;right:7px;top:5px;z-index:4;display:grid;place-items:center;width:28px;height:24px;padding:0;border:1px solid #d8d4e8;border-radius:6px;background:#f7f5ff;color:#4f3b9b;font:700 12px system-ui;cursor:pointer}
+.se-guide-root .se-mini-top-label{margin-right:32px}.se-guide-paused *{animation-play-state:paused!important}
+@media(max-width:600px){.se-header-updates{padding:0 10px;font-size:11px}.se-workspace-updates-root .se-update-panel{max-height:calc(100dvh - 24px)}.se-guide-root .se-update-hero{min-height:188px}.se-guide-root .se-update-preview{width:100%}.se-guide-motion{width:30px;height:25px}.se-guide-root .se-update-panel-body{padding-bottom:18px}.se-guide-footer{flex-wrap:nowrap}.se-guide-footer .se-guide-dot{width:24px}}
+@media(max-width:360px){.se-header-updates{padding:0 8px}.se-guide-footer .se-guide-dot{width:20px}.se-guide-footer>button{padding-left:9px;padding-right:9px}}
+@media(prefers-reduced-motion:reduce){.se-header-updates,.se-header-updates:after,.se-guide-root .se-mini-body *{animation:none!important;transition:none!important}.se-header-updates:after,.se-guide-motion{display:none!important}}
+/* Keep the enlarged dialog centred in the overlay's full-width grid. */
+.se-workspace-updates-root{grid-template-columns:minmax(0,1fr)}
+.se-guide-motion{width:44px;height:32px;top:0;right:0}
+.se-guide-root .se-mini-top-label{margin-right:48px}
+.se-guide-root .se-mini-metrics>div{animation:se-guide-float 7s ease-in-out infinite}
+.se-guide-root .se-mini-metrics>div:nth-child(2){animation-delay:.25s}.se-guide-root .se-mini-metrics>div:nth-child(3){animation-delay:.5s}
+/* Use compositor-friendly transforms instead of continuously repainting shadows. */
+@keyframes st-focus-pulse{0%,20%,100%{transform:scale(1)}35%,55%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.se-guide-root .se-mini-metrics>div{animation:none!important}}

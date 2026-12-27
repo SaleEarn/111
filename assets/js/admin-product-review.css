@@ -1,0 +1,75 @@
+/* Compact responsive controls for the Product Check workspace. */
+#app .pc-toolbar {
+  grid-template-columns: minmax(190px, 1fr) minmax(150px, 190px) minmax(150px, 190px);
+  align-items: center;
+}
+#app .pc-toolbar .pc-sort-select { min-width: 0; }
+#app .pc-product-main { min-width: 0; }
+#app .pc-actions { align-items: stretch; }
+#app .pc-actions .btn,
+#app .se-product-review-actions .btn,
+#app .detail-actions .btn {
+  min-height: 44px;
+}
+#app .se-product-review-card { overflow: hidden; }
+#app .se-product-review-actions {
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#app .se-product-review-actions .btn { flex: 0 1 auto; }
+#app .se-product-review-reject,
+#app .detail-actions .se-admin-reject-action {
+  border-color: color-mix(in srgb, var(--danger, #d34d5b) 38%, var(--line, #d8dce6));
+}
+#app .detail-actions { flex-wrap: wrap; }
+#modalRoot .se-product-warning-modal {
+  box-sizing: border-box;
+  width: min(600px, calc(100vw - 28px));
+  max-height: min(88dvh, 760px);
+  overflow: auto;
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line, #d8dce6);
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  color: var(--text, #222);
+}
+#modalRoot .se-product-warning-modal h2 { margin: 0 0 8px; }
+#modalRoot .se-product-warning-name {
+  margin: 0 0 8px;
+  color: var(--text, #222);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+#modalRoot .se-product-warning-modal textarea { min-height: 132px; resize: vertical; }
+#modalRoot .se-product-warning-modal input,
+#modalRoot .se-product-warning-modal textarea {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--text, #222);
+  background: var(--surface, #fff);
+  border-color: var(--line, #d8dce6);
+}
+#modalRoot .se-product-warning-modal .modal-footer { gap: 10px; flex-wrap: wrap; }
+#modalRoot .se-product-warning-modal .modal-footer .btn { min-height: 44px; }
+#modalRoot .se-product-warning-modal #se-product-warning-error {
+  min-height: 1.4em;
+  color: var(--danger, #b42332);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #app .pc-toolbar { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  #app .pc-toolbar .input { width: 100%; min-height: 44px; }
+  #app .pc-actions .btn { flex: 1 1 138px; }
+  #app .se-product-review-actions .btn { flex: 1 1 160px; }
+  #app .detail-actions .btn { flex: 1 1 140px; }
+}
+@media (max-width: 420px) {
+  #app .pc-product { grid-template-columns: 56px minmax(0, 1fr); gap: 9px; padding: 10px; }
+  #app .pc-product-image { width: 56px; height: 56px; }
+  #app .pc-product-main h3 { white-space: normal; overflow-wrap: anywhere; }
+  #app .pc-actions .btn,
+  #app .se-product-review-actions .btn { flex: 1 1 100%; }
+  #app .detail-actions .btn { flex: 1 1 100%; }
+  #modalRoot .se-product-warning-modal .modal-footer .btn { flex: 1 1 100%; }
+}

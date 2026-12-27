@@ -1,0 +1,28 @@
+/* Responsive and accessibility pass; scoped to public UI to protect editor and dashboard layouts. */
+:where(button,a,input,select,textarea,[role="link"],[role="button"]):focus-visible{outline:3px solid #8172ee!important;outline-offset:3px!important}
+.se-quick-theme{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--line,#dce2ee);border-radius:11px;background:var(--card,#fff);color:var(--ink,#17213a);font-size:23px;line-height:1;cursor:pointer}
+html[data-theme="dark"] .se-quick-theme{background:#172235;color:#f7e7ac;border-color:#39465e}
+.se-quick-theme:hover{border-color:#766ae8}
+.se-catalog-status{grid-column:1/-1;line-height:1.6}
+.se-catalog-status .btn{margin:4px 0 4px 8px;min-height:44px}
+.footer a[role=link]{cursor:pointer}
+@media(max-width:767px){
+ html:root[data-theme] .mobile-topbar-inner{gap:6px!important}
+ html:root[data-theme] .mobile-topbar .se-quick-theme{flex-basis:40px;width:40px;min-width:40px;height:44px;font-size:21px}
+ html:root[data-theme] .mobile-search{min-width:0;flex:1 1 auto}
+ html:root[data-theme] .mobile-search input{min-width:0;font-size:16px!important}
+ html:root[data-theme] #home-categories .category-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ html:root[data-theme] #home-categories .category-card{min-width:0;min-height:132px!important;padding:14px!important;text-align:left}
+ html:root[data-theme] #home-categories .category-card h3{font-size:15px!important;line-height:1.25!important;overflow-wrap:anywhere}
+ html:root[data-theme] #home-categories .category-card p{font-size:12px!important;line-height:1.4!important}
+ html:root[data-theme] .footer .footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 18px!important}
+ html:root[data-theme] .footer .footer-brand{grid-column:1/-1!important}
+ html:root[data-theme] .footer .footer-col{min-width:0}
+ html:root[data-theme] .footer .footer-col a{font-size:14px!important;line-height:1.4;min-height:32px;display:flex;align-items:center}
+}
+@media(max-width:350px){html:root[data-theme] .mobile-logo .se-header-wordmark{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.se-quick-theme svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:351px) and (max-width:767px){html:root[data-theme] .mobile-topbar .mobile-logo{flex:0 0 auto!important;max-width:none!important}html:root[data-theme] .mobile-topbar .mobile-logo .se-header-wordmark{flex:none!important;max-width:none!important;overflow:visible!important}}
+/* The legacy layers disagreed at tablet widths, showing both navigation systems. */
+@media(min-width:768px){html:root[data-theme] header.mobile-topbar,html:root[data-theme] nav.mobile-bottom-nav{display:none!important}}

@@ -1,0 +1,98 @@
+/* Marketplace listings inherit the same calm card system. */
+#app main.page:not(.seller-profile) .product-card{border:1px solid var(--line,#e4e8f0)!important;border-radius:15px!important;box-shadow:0 3px 12px rgba(22,31,60,.035)!important;transition:box-shadow .16s ease,border-color .16s ease!important}
+#app main.page:not(.seller-profile) .product-card:hover{box-shadow:0 8px 22px rgba(22,31,60,.09)!important;border-color:color-mix(in srgb,var(--brand,#5146e5) 30%,var(--line,#e4e8f0))!important}
+#app main.page:not(.seller-profile) .product-card h3{font-size:clamp(14px,1.1vw,16px)!important;line-height:1.35!important}
+html[data-theme="dark"] #app main.page:not(.seller-profile) .product-card{box-shadow:0 4px 16px rgba(0,0,0,.16)!important}
+/* Calm, focused public product experience; leaves seller workspace styling alone. */
+#app .detail-wrap{max-width:1290px;padding-top:24px!important;padding-bottom:72px!important}
+#app .detail-wrap>.btn:first-child{min-height:42px;padding:8px 12px;border-radius:10px;background:var(--surface,#fff);color:var(--muted,#667085);font-weight:700}
+#app .detail-wrap>.btn:first-child:hover{color:var(--brand,#5146e5);border-color:var(--brand,#5146e5)}
+#app .detail-main{grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr)!important;gap:clamp(20px,2.4vw,34px)!important;padding:clamp(18px,2.5vw,30px)!important;border-radius:22px!important;box-shadow:0 12px 34px rgba(22,31,60,.055)!important;align-items:start}
+#app .detail-image{min-height:0!important;max-height:none!important;aspect-ratio:1/1;border:1px solid var(--line,#e4e8f0);border-radius:17px!important;background:var(--surface2,#f4f6fb)!important}
+#app .detail-image img{width:100%;height:100%;max-height:none!important;object-fit:contain}
+#app .detail-main.ratio-landscape .detail-image{aspect-ratio:16/10}
+#app .detail-main.ratio-portrait .detail-image{aspect-ratio:4/5}
+#app .detail-main.ratio-square .detail-image{aspect-ratio:1/1}
+/* Desktop sticky purchase action is shown only after the inline Buy button scrolls away. */
+#app .detail-info{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+#app .detail-info h1{margin:8px 0 9px!important;font-size:clamp(28px,3vw,38px)!important;line-height:1.12!important;letter-spacing:-.035em;overflow-wrap:anywhere}
+#app .detail-info>.stars{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:15px;line-height:1.5}
+#app .detail-info .detail-price{margin:14px 0 10px!important;font-size:clamp(28px,3vw,36px)!important;letter-spacing:-.03em}
+#app .detail-info .product-description-text{max-width:62ch;font-size:16px;line-height:1.65!important}
+#app .detail-info .detail-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:16px 0 13px!important}
+#app .detail-info .detail-actions .primary{grid-column:1/-1;min-height:52px;font-size:16px}
+#app .detail-info .detail-actions .btn:not(.primary){min-height:46px}
+#app .detail-info .product-trust-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px!important;margin:4px 0 15px!important}
+#app .detail-info .product-trust-pill{font-size:13px!important;line-height:1.45!important;color:var(--muted,#667085)}
+#app .detail-wrap>.bundle-box,#app .detail-wrap>.review-box{margin-top:24px;padding:clamp(16px,2.2vw,24px);border-radius:18px!important;box-shadow:0 8px 24px rgba(22,31,60,.035)!important}
+#app .detail-wrap>.bundle-box .section-head,#app .detail-wrap>.review-box .section-head{align-items:center;gap:14px;margin-bottom:14px}
+#app .detail-wrap>.bundle-box .section-head h2,#app .detail-wrap>.review-box .section-head h2{margin:0 0 4px;font-size:clamp(20px,2.2vw,25px);letter-spacing:-.03em}
+#app .detail-wrap>.bundle-box .section-head p,#app .detail-wrap>.review-box .section-head p{margin:0;line-height:1.5}
+#app .detail-wrap>.bundle-box .product-card{overflow:hidden;border-radius:15px;transition:box-shadow .16s ease,border-color .16s ease}
+#app .detail-wrap>.bundle-box .product-card:hover{box-shadow:0 8px 22px rgba(22,31,60,.09);border-color:color-mix(in srgb,var(--brand,#5146e5) 30%,var(--line,#e4e8f0))}
+#app .product-review-list{display:grid;gap:0}
+#app .product-review-list .review-item{padding:16px 2px}
+#app .product-review-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#app .product-review-heading>b{font-size:15px}
+#app .product-review-heading .stars{white-space:nowrap;font-size:14px;letter-spacing:1px}
+#app .product-review-list .review-item p{margin:9px 0 2px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+#app .product-review-verified{color:#16764f;font-weight:700}
+#app .product-review-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px}
+#app .product-review-pagination .se-review-load-more{min-height:44px}
+#app :is(.detail-wrap button,.detail-wrap a):focus-visible{outline:3px solid color-mix(in srgb,var(--brand,#5146e5) 55%,white);outline-offset:3px}
+html[data-theme="dark"] #app .detail-main,html[data-theme="dark"] #app .detail-wrap>.bundle-box,html[data-theme="dark"] #app .detail-wrap>.review-box{box-shadow:0 12px 34px rgba(0,0,0,.18)!important}
+html[data-theme="dark"] #app .product-review-verified{color:#8fddb9}
+@media(max-width:767px){
+ #app .detail-wrap~.sticky-buy{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+ #app .detail-wrap~.sticky-buy.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+}
+@media(max-width:900px){
+ #app .detail-wrap{padding-top:14px!important;padding-bottom:104px!important}
+ #app .detail-main,#app .detail-main.ratio-landscape,#app .detail-main.ratio-portrait,#app .detail-main.ratio-square{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:16px!important}
+ #app .detail-image,#app .detail-main.ratio-landscape .detail-image,#app .detail-main.ratio-portrait .detail-image,#app .detail-main.ratio-square .detail-image{width:100%;min-height:0!important;max-height:54vh!important;aspect-ratio:4/3}
+ #app .detail-main.ratio-landscape .detail-image{aspect-ratio:16/10!important}
+ #app .detail-main.ratio-portrait .detail-image{aspect-ratio:4/5!important}
+ #app .detail-main.ratio-square .detail-image{aspect-ratio:1/1!important}
+ #app .detail-image img{width:100%;height:100%;max-height:54vh!important}
+ #app .detail-info h1{font-size:clamp(26px,5vw,34px)!important}
+ #app .detail-wrap>.bundle-box .section-head,#app .detail-wrap>.review-box .section-head{align-items:flex-start}
+}
+@media(max-width:560px){
+ #app .detail-wrap{padding-left:0;padding-right:0}
+ #app .detail-main{padding:12px!important;gap:13px!important;border-radius:17px!important}
+ #app .detail-image{border-radius:13px!important}
+ #app .detail-info h1{font-size:clamp(24px,7vw,29px)!important}
+ #app .detail-info .detail-price{font-size:29px!important}
+ #app .detail-info .product-trust-row{grid-template-columns:1fr 1fr!important;gap:6px 9px!important}
+ #app .detail-wrap>.bundle-box,#app .detail-wrap>.review-box{margin-top:15px;padding:14px;border-radius:16px!important}
+ #app .detail-wrap>.bundle-box .section-head,#app .detail-wrap>.review-box .section-head{flex-direction:column;align-items:stretch;gap:10px}
+ #app .detail-wrap>.review-box .section-head .btn{width:100%;min-height:46px}
+ #app .product-review-pagination{align-items:stretch;flex-direction:column}
+ #app .product-review-pagination .se-review-load-more{width:100%}
+}
+@media(max-width:380px){#app .detail-info .product-trust-row{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){#app .detail-wrap *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Secondary details sit below the purchase panel instead of stretching it. */
+#app .detail-secondary-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:18px;align-items:start;margin-top:18px}
+#app .product-secondary-main,#app .product-secondary-side{display:grid;gap:12px;min-width:0}
+#app .detail-wrap .small{font-size:14px!important;line-height:1.5!important}
+#app .detail-info .product-trust-pill{font-size:14px!important}
+#app .detail-info .tag{font-size:12px!important}
+#app .product-secondary-main .faq{margin:0;border-radius:12px}
+#app .product-secondary-main .faq button{min-height:48px;padding:13px 15px;background:var(--surface,#fff);color:var(--ink,#101a33);font-size:14px}
+#app .product-secondary-main .faq-content{font-size:14px;line-height:1.6}
+html[data-theme="dark"] #app .product-secondary-main .faq button{background:var(--surface,#10182a);color:var(--ink,#eef3ff)}
+#app .product-secondary-main>.dash-card{margin:0!important;padding:18px!important;border:1px solid var(--line,#e4e8f0)!important;border-radius:15px!important;box-shadow:0 6px 20px rgba(22,31,60,.035)!important}
+#app .product-secondary-main>.dash-card h3{margin:0 0 12px!important;font-size:19px;letter-spacing:-.02em}
+#app .product-secondary-side .seller-box{padding:16px!important;border:1px solid var(--line,#e4e8f0);border-radius:14px;background:var(--surface,#fff);box-shadow:0 4px 16px rgba(22,31,60,.035)}
+#app .product-secondary-side .seller-box:focus-visible{outline:3px solid color-mix(in srgb,var(--brand,#5146e5) 55%,white);outline-offset:3px}
+#app .product-secondary-side .broken-link-box{padding:16px;border:1px solid var(--line,#e4e8f0);border-radius:14px;background:var(--surface2,#f4f6fb)}
+#app .product-secondary-side .broken-link-box .btn{min-height:44px}
+html[data-theme="dark"] #app .product-secondary-side .seller-box,html[data-theme="dark"] #app .product-secondary-side .broken-link-box{background:var(--surface,#10182a)}
+@media(max-width:900px){#app .detail-secondary-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}}
+@media(max-width:560px){#app .product-secondary-main>.dash-card,#app .product-secondary-side .seller-box,#app .product-secondary-side .broken-link-box{padding:14px!important}}
+
+@media(prefers-reduced-motion:reduce){#app .detail-wrap~.sticky-buy{transition:none!important}}
+#app .detail-info .product-description-toggle{min-height:44px!important;margin:3px 0 0!important;padding:8px 0!important;font-size:14px!important;line-height:1.35!important}
+html[data-theme="dark"] #app .detail-info .product-description-toggle{color:#e4ddff!important}
+html[data-theme="dark"] #app .detail-info .product-description-toggle:hover,html[data-theme="dark"] #app .detail-info .product-description-toggle:focus-visible{color:#fff!important}

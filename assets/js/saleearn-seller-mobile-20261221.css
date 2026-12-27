@@ -1,0 +1,31 @@
+/* Seller sales values must never be truncated. Horizontal scrolling is confined
+   to the chart, leaving page and dates aligned on narrow phones. */
+#app .chart.se-net-sales-chart {
+  grid-template-columns:repeat(7,minmax(94px,1fr)) !important;
+  gap:8px !important; overflow-x:auto !important; overflow-y:hidden !important;
+  overscroll-behavior-x:contain; padding:12px 0 8px !important;
+  scrollbar-width:thin; min-height:230px; max-width:100%;
+}
+#app .chart.se-net-sales-chart .bar-wrap {overflow:visible; min-width:0;}
+html:root[data-theme] #app .chart.se-net-sales-chart .bar-wrap>b,
+#app .chart.se-net-sales-chart .bar-wrap>b {
+  width:100% !important; max-width:100% !important; min-height:1.4em;
+  overflow:visible !important; text-overflow:clip !important;
+  white-space:normal !important; overflow-wrap:anywhere !important;
+  word-break:normal !important; text-align:center; line-height:1.25;
+  font-size:12px !important; font-weight:700; color:var(--se-text,var(--text,#172033)) !important;
+  font-variant-numeric:tabular-nums;
+}
+#app .chart.se-net-sales-chart:focus-visible {outline:2px solid #7257ec;outline-offset:2px}
+@media(max-width:767px){
+ #app .dash-main,#app .dash-content,#app .se-overview-row,#app .dash-card,#app .metric-grid{min-width:0;max-width:100%;box-sizing:border-box}
+ #app .dash-content .section-head{min-width:0;flex-wrap:wrap;gap:10px}
+ #app .dash-content .section-head>div{min-width:0;overflow-wrap:anywhere}
+ #app .dash-content :is(input,select,textarea){max-width:100%;box-sizing:border-box}
+ #app .se-net-sales-chart{touch-action:pan-x pan-y}
+}
+@media(max-width:380px){
+ #app .dash-content .metric h2{font-size:clamp(17px,5vw,22px);overflow-wrap:anywhere}
+}
+
+html:root[data-theme="dark"] #app .chart.se-net-sales-chart .bar-wrap>b{color:#f1efff !important}

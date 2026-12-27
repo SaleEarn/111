@@ -1,0 +1,31 @@
+/* Contact support: keep the original phone and add the WhatsApp channel. */
+.si-support-desk .se-contact-whatsapp{margin-top:8px}
+.si-support-desk .se-contact-whatsapp a{display:inline-block;line-height:1.5}
+.si-support-desk .se-contact-whatsapp a:focus-visible{outline:3px solid #7668df;outline-offset:3px;border-radius:2px}
+/* Keep the brand left and the public navigation labels intact and in one line. */
+@media (min-width:768px){
+ html:root[data-theme] body .topbar .nav{display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:8px!important;overflow:visible!important}
+ html:root[data-theme] body .topbar .logo{order:0!important;flex:0 0 auto!important;margin-right:0!important;white-space:nowrap!important}
+ html:root[data-theme] body .topbar .search{order:1!important;flex:1 1 160px!important;min-width:100px!important;max-width:400px!important}
+ html:root[data-theme] body .topbar .nav-actions{order:2!important;display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;margin-left:auto!important;overflow:visible!important}
+ html:root[data-theme] body .topbar .nav-actions>button,html:root[data-theme] body .topbar .nav-actions>select{flex:0 0 auto!important;white-space:nowrap!important;min-height:44px!important}
+ html:root[data-theme] body .topbar .nav-actions>button:focus-visible,html:root[data-theme] body .topbar .nav-actions>select:focus-visible{outline:3px solid #7668df;outline-offset:2px}
+}
+/* At narrow tablet widths, move only search down; keep all buttons together. */
+@media (min-width:768px) and (max-width:850px){
+ html:root[data-theme] body .topbar .nav{flex-wrap:wrap!important}
+ html:root[data-theme] body .topbar .search{order:3!important;flex:1 0 100%!important;max-width:none!important}
+}
+@media (min-width:851px) and (max-width:1000px){
+ html:root[data-theme] body .topbar .nav:has(.se-notif-bell){flex-wrap:wrap!important}
+ html:root[data-theme] body .topbar .nav:has(.se-notif-bell) .search{order:3!important;flex:1 0 100%!important;max-width:none!important}
+}
+@media (min-width:1001px) and (max-width:1100px){
+ html:root[data-theme] body .topbar .nav:has(button[title="Open Admin Panel"]){flex-wrap:wrap!important}
+ html:root[data-theme] body .topbar .nav:has(button[title="Open Admin Panel"]) .search{order:3!important;flex:1 0 100%!important;max-width:none!important}
+}
+@media (min-width:768px) and (max-width:850px){
+ html:root[data-theme] body .topbar .nav:has(.se-notif-bell) .logo{min-width:0!important;gap:6px!important;font-size:15px!important}
+ html:root[data-theme] body .topbar .nav:has(.se-notif-bell) .logo img{width:34px!important;height:34px!important}
+ html:root[data-theme] body .topbar .nav:has(.se-notif-bell) .nav-actions{gap:4px!important}
+}

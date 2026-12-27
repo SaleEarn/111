@@ -1,0 +1,17 @@
+/* Small interaction/performance layer: reduce mobile tap delay and paint work. */
+:where(button,a,[role="button"],input,select,textarea){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(button,a,[role="button"]):focus:not(:focus-visible){outline:none!important}
+@media (hover:none),(pointer:coarse){
+  html{scroll-behavior:auto!important}
+  button,button:hover,.btn,.btn:hover,[role="button"],[role="button"]:hover{transition:none!important;transform:none!important}
+  button:active,.btn:active,[role="button"]:active{transform:none!important;filter:none!important}
+  .product-card:hover,.category-card:hover,.asset-card:hover,.dash-card:hover,.metric:hover,.admin-card:hover,.admin-kpi:hover,.account-order:hover{transform:none!important;box-shadow:none!important}
+  .mobile-bottom-nav,.mobile-topbar,.topbar,.dash-top,.admin-top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html:root[data-theme] .mobile-bottom-nav button.active{background:#eeeaff!important;color:#5146e5!important;box-shadow:none!important}
+  html:root[data-theme="dark"] .mobile-bottom-nav button.active{background:#302b50!important;color:#d1caff!important}
+  .mobile-bottom-nav button:hover:not(.active),.mobile-bottom-nav button:active:not(.active){background:transparent!important;border-color:transparent!important;color:var(--muted,#687083)!important}
+  .hero-track,.ad-track,.ad-premium-track,.se-login-track{animation:none!important;will-change:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

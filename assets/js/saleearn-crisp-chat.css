@@ -1,0 +1,24 @@
+/* Crisp vector icons and readable, accessible help panel. */
+.se-crisp-icon{display:inline-block;vertical-align:middle;width:19px;height:19px;flex:none;shape-rendering:geometricPrecision;overflow:visible}
+.seller-tools .btn,.se-admin-view-toggle .btn,button.btn:has(>.se-crisp-icon){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.product-card .plus,.product-card .save-product{display:grid!important;place-items:center!important;line-height:1!important}
+.product-card .plus .se-crisp-icon,.product-card .save-product .se-crisp-icon{width:21px;height:21px;stroke-width:2.2}
+.product-card .plus .se-crisp-icon{color:#5146d8}.product-card .save-product .se-crisp-icon{color:#4b5568}.product-card .save-product.saved .se-crisp-icon{fill:#d92655;stroke:#d92655}
+.product-card .plus:focus-visible,.product-card .save-product:focus-visible,.seller-tools button:focus-visible,button.btn:has(>.se-crisp-icon):focus-visible{outline:3px solid #8a7dff!important;outline-offset:3px}
+.se-tour-help-menu.se-help-chat{border:1px solid #dcd9f2!important;border-radius:18px!important;box-shadow:0 18px 54px rgba(24,25,55,.22)!important;overflow:hidden}
+.se-help-chat-header{background:#302c71!important;padding:14px 16px!important;gap:8px}
+.se-help-chat-heading h2{font-size:17px!important;line-height:1.25!important}.se-help-chat-heading p{font-size:12px!important;line-height:1.35!important;color:#efedff!important}
+.se-help-chat-controls button{min-width:40px;min-height:40px}.se-help-chat-controls svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.se-help-chat-messages{background:#f5f5fb!important;padding:16px!important;gap:12px!important}
+.se-help-message{font-size:14px!important;line-height:1.55!important;box-shadow:0 1px 2px rgba(27,30,65,.05)}
+.se-help-message.assistant{color:#252b40!important;background:#fff!important;border:1px solid #e2e5ee!important}
+.se-help-message.user{background:#5146c9!important;border-color:#5146c9!important;color:#fff!important}
+.se-help-chat-prompt-label{color:#565d73!important;font-size:11px!important}.se-help-chat-prompts button{min-height:44px!important;font-size:13px!important;color:#2e3650!important;border-color:#dddfee!important}
+.se-help-chat-form input{font-size:16px!important;min-height:46px!important}.se-help-chat-form button[type=submit]{min-width:46px!important;min-height:46px!important}
+html[data-theme=dark] .se-tour-help-menu.se-help-chat{border-color:#48516c!important}html[data-theme=dark] .se-help-chat-messages{background:#151d2d!important}html[data-theme=dark] .se-help-message.assistant{color:#f1f3fa!important;background:#263044!important;border-color:#46536d!important}html[data-theme=dark] .se-help-chat-prompts button{color:#f2f3fa!important;background:#263044!important;border-color:#46536d!important}html[data-theme=dark] .se-help-chat-prompt-label{color:#d0d4e4!important}html[data-theme=dark] .product-card .save-product .se-crisp-icon{color:#f1f4fb}
+@media(max-width:767px){.se-tour-help-menu.se-help-chat{max-width:calc(100vw - 24px)!important}.se-help-chat-header{padding:12px!important}.se-help-chat-heading h2{font-size:15px!important}.se-help-chat-heading p{font-size:11px!important}.se-help-brand{gap:8px!important}.se-help-brand-mark{width:38px!important;height:38px!important}}
+/* Override older global header SVG sizing without changing other icons. */
+.topbar .nav-actions button.btn:has(>.se-crisp-icon){width:auto!important;min-width:max-content!important;white-space:nowrap!important;flex:0 0 auto!important}
+.topbar .nav-actions button.btn>.se-crisp-icon{width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;flex:0 0 18px!important}
+.topbar .nav-actions button.btn:has(>.se-crisp-icon)>span{white-space:nowrap!important;overflow:visible!important}
+@media(min-width:768px) and (min-height:700px){.se-tour-help-menu.se-help-chat:not(.is-conversation) .se-help-chat-suggestions{min-height:165px!important;max-height:190px!important}}

@@ -1,0 +1,38 @@
+/* Accessible mobile chat and compact seller workspace; retains the site's theme. */
+.se-mobile-tools-toggle{display:none}
+.se-chat-pending-updates{display:block;flex:none;margin:6px 12px 8px;padding:10px 12px;min-height:44px;border:1px solid #cfc4fb;border-radius:10px;background:#f2efff;color:#392587;font:700 13px/1.35 system-ui,sans-serif;text-align:left;cursor:pointer}
+.se-chat-pending-updates:focus-visible,.se-mobile-tools-toggle:focus-visible{outline:3px solid #ad9dff;outline-offset:2px}
+html[data-theme="dark"] .se-chat-pending-updates{background:#302650;border-color:#7763b4;color:#f5f1ff}
+@media(max-width:767px){
+ .se-tour-help-menu.se-help-chat,.se-tour-help-menu.se-help-chat.se-updates-expanded{position:fixed!important;inset:var(--se-chat-top,0px) 0 auto!important;width:100%!important;height:var(--se-chat-height,100dvh)!important;max-height:none!important;border-radius:16px 16px 0 0!important;box-sizing:border-box!important;animation:none!important}
+ .se-help-chat-header{flex:none!important;min-height:64px!important;padding:calc(9px + env(safe-area-inset-top,0px)) 14px 9px!important;box-sizing:border-box}
+ .se-help-chat-controls button{width:44px!important;height:44px!important}
+ .se-help-chat-messages,.se-help-chat:not(.is-conversation) .se-help-chat-messages,.se-help-chat.is-conversation .se-help-chat-messages,.se-tour-help-menu.se-help-chat.se-updates-expanded .se-help-chat-messages{flex:1 1 0!important;min-height:60px!important;max-height:none!important;padding:14px!important;overflow-y:auto!important}
+ .se-help-message{max-width:92%;overflow-wrap:anywhere}
+ .se-mobile-tools-toggle{display:flex;flex:none;align-items:center;gap:9px;width:max-content;max-width:calc(100% - 24px);min-height:44px;margin:0 12px 3px;padding:4px 10px 4px 4px;border:0;border-radius:10px;background:transparent;color:#5345a6;font:700 13px system-ui,sans-serif;cursor:pointer}
+ .se-mobile-tools-arrow{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eeeaff;font-size:25px;line-height:1;transition:transform .15s ease}
+ .se-mobile-tools-toggle[aria-expanded="true"] .se-mobile-tools-arrow{transform:rotate(90deg)}
+ .se-help-chat:not(.se-mobile-tools-open) .se-help-chat-suggestions,.se-help-chat:not(.se-mobile-tools-open) .se-chat-updates,.se-help-chat:not(.se-mobile-tools-open) .se-help-chat-guides{display:none!important}
+ .se-help-chat.se-mobile-tools-open .se-help-chat-suggestions{display:block!important;flex:none;max-height:23vh!important;overflow:auto!important;padding:4px 12px 8px!important}
+ .se-help-chat.se-mobile-tools-open .se-help-chat-prompts{display:flex!important;gap:8px;overflow-x:auto!important;padding-bottom:4px}
+ .se-help-chat.se-mobile-tools-open .se-help-chat-prompts button{flex:0 0 auto;width:auto;max-width:245px;min-height:44px;white-space:normal;text-align:left}
+ .se-help-chat.se-mobile-tools-open .se-help-chat-guides{display:flex!important;flex:none;flex-wrap:nowrap;overflow-x:auto;max-height:58px}
+ .se-help-chat.se-mobile-tools-open .se-chat-updates{display:block!important;flex:0 1 auto;min-height:0;overflow:auto}
+ .se-help-chat.se-mobile-tools-open .se-chat-updates-list{max-height:25vh!important}
+ .se-help-chat-form{flex:none!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}
+ .se-help-chat-form input{font-size:16px!important;min-height:46px}
+ .se-help-chat-form button{min-height:46px!important;min-width:46px!important}
+ html[data-theme="dark"] .se-mobile-tools-toggle{color:#d1c7ff}html[data-theme="dark"] .se-mobile-tools-arrow{background:#342d57}
+ html:root[data-theme] .se-workspace .dash-content{padding-left:12px!important;padding-right:12px!important}
+ html:root[data-theme] .se-workspace .metric-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ html:root[data-theme] .se-workspace .metric-grid .metric{min-width:0!important;width:auto!important;min-height:0!important;padding:13px!important;box-sizing:border-box!important}
+ html:root[data-theme] .se-workspace .se-quick-actions{padding:14px!important;gap:8px!important}
+ html:root[data-theme] .se-workspace .se-quick-actions>button{min-height:48px!important;font-size:14px!important}
+ html:root[data-theme] .se-workspace .se-overview-chart{min-height:0!important;padding:14px!important}
+}
+@media(max-width:340px){html:root[data-theme] .se-workspace .metric-grid .metric{padding:10px!important}}
+@media(min-width:1100px){
+ html:has(body[data-se-ui-context="admin"]){zoom:.9}
+ body.se-admin.se-admin .admin-shell,body.se-admin.se-admin .admin-main,body.se-admin.se-admin .admin-shell>.admin-side{height:111.111111dvh!important}
+}
+@media(prefers-reduced-motion:reduce){.se-mobile-tools-arrow{transition:none}}
